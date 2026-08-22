@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER 11 - Maktab Axborot Tizimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="cyber-body">
+
+    <div class="cyber-grid"></div>
+
+    <h2 class="cyber-title">TIZIM YARATUVCHISI: ASLBEK ATHAMOV 💻⚡</h2>
+
+
+    <div class="school-logo">
+        <div class="cyber-logo-circle">
+            <div class="cyber-logo-inner">
+                <span class="cyber-school-number">11</span>
+                <span class="cyber-school-text">CYBER TIZIMI</span>
+            </div>
+        </div>      
+</div>
+
+    </div>
+
+
+    <div class="button-group">
+        <button class="cyber-btn active" onclick="showSchedule('darslar')">⚡ Darslar</button>
+        <button class="cyber-btn" onclick="showSchedule('togaraklar')">🔮 Toʻgaraklar</button>
+        <button class="cyber-btn" onclick="showSchedule('imtihonlar')">💾 Imtihonlar</button>
+        <button class="cyber-btn" onclick="showSchedule('tadbirlar')">🛰️ Tadbirlar</button>
+        <button class="cyber-btn" onclick="showSchedule('Oʻqituvchilar')">🌐 O'qituvchilar</button>
+        <button class="cyber-btn" onclick="showSchedule('Direktor')">👑 Direktor</button>
+        <button class="cyber-btn" onclick="showSchedule('Ozim-haqimda')">🤖 Men Haqimda</button>
+        <button class="cyber-btn" onclick="showSchedule('Kunlik yangiliklar')">📰 Kunlik yangiliklar</button>
+        <button class="cyber-btn" onclick="showSchedule('AI REJIMI')">🤖 AI REJIMI</button>
+    </div>
+
+    <div id="cyber-auth-modal" class="cyber-modal">
+        <div class="cyber-modal-content">
+            <h2 class="cyber-modal-title">Kirish uchun ism familiya kerak boladi</h2>
+            <h2 class="cyber-modal-title">Kirish uchun telefon raqam</h2>
+            <p class="cyber-modal-title">Ushbu bolimga kirish uchun roʻyxatdan oting</p>
+            <p class="cyber-modal-text">Ushbu boʻlimga kirish uchun tizimda roʻyxatdan oʻting:</p>
+            
+            <div class="cyber-input-group">
+                <label>ISM [FIRST_NAME]:</label>
+                <input type="text" id="cyber-name" placeholder="Ismingizni kiriting..." autocomplete="off">
+            </div>
+
+            <div class="cyber-input-group">
+                <label>FAMILIYA [LAST_NAME]:</label>
+                <input type="text" id="cyber-surname" placeholder="Familiyangizni kiriting..." autocomplete="off">
+            </div>
+
+            <p id="auth-error-msg" class="cyber-error-text"></p>
+
+            <div class="modal-buttons">
+                <button class="cyber-btn login-btn" onclick="submitCyberAuth()">⚡ TIZIMGA KIRISH</button>
+                <button class="cyber-btn cancel-btn" onclick="closeCyberAuth()">X BEKOR QILISH</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cyber-container">
+        
+        <div id="darslar" class="schedule-content active-table">
+            <h2 class="cyber-section-title">// HAFTALIK DARSLAR JADVALI</h2>
+            <table class="cyber-table">
+                <thead>
+                    <tr>
+                        <th>Kunlar</th>
+                        <th>1-Soat</th>
+                        <th>2-Soat</th>
+                        <th>3-Soat</th>
+                        <th>4-Soat</th>
+                        <th>5-Soat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Dushanba</strong></td><td>Matematika</td><td>Oʻzbek tili</td><td>Jahon tarixi</td><td>Informatika</td><td>Ingliz tili</td></tr>
+                    <tr><td><strong>Seshanba</strong></td><td>Kimyo</td><td>Ingliz tili</td><td>Adabiyot</td><td>Oʻzbekiston tarixi</td><td>Fizika</td></tr>
+                    <tr><td><strong>Chorshanba</strong></td><td>Geografiya</td><td>Matematika</td><td>Biologiya</td><td>Jismoniy tarbiya</td><td>Jahon tarixi</td></tr>
+                    <tr><td><strong>Payshanba</strong></td><td>Ona tili</td><td>Adabiyot</td><td>Jismoniy tarbiya</td><td>Geometriya</td><td>Algebra</td></tr>
+                    <tr><td><strong>Juma</strong></td><td>Ona tili</td><td>Adabiyot</td><td>Jismoniy tarbiya</td><td>Fizika</td><td>Geografiya</td></tr>
+                    <tr><td><strong>Shanba</strong></td><td>Ona tili</td><td>Adabiyot</td><td>Kimyo</td><td>Fizika</td><td>Oʻzbekiston tarixi</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="togaraklar" class="schedule-content">
+            <h2 class="cyber-section-title">// LAB TOʻGARAKLARI</h2>
+            <table class="cyber-table">
+                <thead>
+                    <tr>
+                        <th>Toʻgarak nomi</th>
+                        <th>Kunlari</th>
+                        <th>Vaqti</th>
+                        <th>Xona</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>💻 Robototexnika</td><td>Dushanba, Chorshanba</td><td>15:00 - 16:30</td><td>302-Informatika</td></tr>
+                    <tr><td>🎨 Tasviriy sanʼat</td><td>Seshanba, Payshanba</td><td>14:30 - 16:00</td><td>105-Xona</td></tr>
+                    <tr><td>⚽ Futbol</td><td>Chorshanba, Juma</td><td>16:00 - 17:30</td><td>Sport zal</td></tr>
+                    <tr><td>🇬🇧 Ingliz tili speaking</td><td>Shanba</td><td>11:00 - 12:30</td><td>204-Xona</td></tr>
+                    <tr><td>🇷🇺 Rus tili</td><td>Seshanba</td><td>12:00 - 13:00</td><td>23-Xona</td></tr>
+                    <tr><td>🏐 Volleyboll</td><td>Yakshanba</td><td>12:00 - 15:00</td><td>Sport Zal</td></tr>
+                    <tr><td>💻 Informatika</td><td>Dushanba</td><td>12:00 - 14:00</td><td>12-Xona</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="imtihonlar" class="schedule-content">
+            <h2 class="cyber-section-title">// TIZIM TEKSHIRUVLARI (IMTIHONLAR)</h2>
+            <table class="cyber-table">
+                <thead>
+                    <tr>
+                        <th>Fan</th>
+                        <th>Sana</th>
+                        <th>Vaqt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Informatika (Nazorat)</td><td>15-Sentyabr</td><td>09:00</td></tr>
+                    <tr><td>Ona tili (Insho)</td><td>23-Oktyabr</td><td>10:30</td></tr>
+                    <tr><td>🏐 Volleyboll</td><td>har kuni</td><td>16:00</td></tr>
+                    <tr><td>Rus tili</td><td>Shanba</td><td>12:00</td></tr>
+                    <tr><td>Oʻzbekiston tarixi</td><td>Dushanba</td><td>15:00</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="tadbirlar" class="schedule-content">
+            <h2 class="cyber-section-title">// TADBIRLARI</h2>
+            <div class="cyber-card">
+                <h3>🔔 Bilimlar kuni</h3>
+                <p><strong>Sana:</strong> 4-Sentyabr | <strong>Vaqt:</strong> 08:00</p>
+                <p>Oquv yiling ochilish marosimi</p>
+            </div>
+            <div class="cyber-card">
+                <h3>🍂 Oltin kuz bayrami</h3>
+                <p><strong>Sana:</strong> 25-Oktyabr | <strong>Vaqt:</strong> 14:00</p>
+                <p>ijodiy-korgazmalar</p>
+            </div>
+        </div>
+
+        <div id="Oʻqituvchilar" class="schedule-content">
+            <h2 class="cyber-section-title">// MATRIX MODERATORLARI</h2>
+            <table class="cyber-table">
+                <thead>
+                    <tr>
+                        <th>F.I.O</th>
+                        <th>Fani</th>
+                        <th>Toifasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>gulmiraxon siddiqova</td><td>Informatika</td><td>Oliy toifa</td></tr>
+                    <tr><td>Muattarxon Siddiqova</td><td>Ona tili adabiyot</td><td>1-toifa</td></tr>
+                    <tr><td>Alimova Malika</td><td>Ingliz tili</td><td>Mutaxassis</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="Direktor" class="schedule-content">
+            <h2 class="cyber-section-title">// MAKTAB RAHBARI</h2>
+            <div class="cyber-profile">
+                <div class="cyber-avatar">👩‍💼</div>
+                <div class="cyber-details">
+                    <h3>Dildoraxon Qulmatova</h3>
+                    <p><strong>Lavozimi:</strong> Bosh Admin (Direktor)</p>
+                    <p><strong>Ruxsat vaqti:</strong> Dushanba - Juma (14:00 - 17:00)</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="Ozim-haqimda" class="schedule-content">
+            <h2 class="cyber-section-title">// FULL-STACK DEVELOPER</h2>
+            <div class="cyber-profile" style="border-color: #00ff11; box-shadow: 0 0 15px rgba(0, 26, 255, 0.3);">
+                <div class="cyber-avatar" style="background: #ff0055; color: #fff;">🧑🏻‍💻</div>
+                <div class="cyber-details">
+                    <h3 style="color: #ff0055;">Aslbek Athamov</h3>
+                    <p><strong>Kvalifikatsiya:</strong> Frontend & Backend UI/UX dasturchisi</p>
+                    <p><strong>Kod maqsadi:</strong>Eng zor web-sylar faqat bizdan</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
